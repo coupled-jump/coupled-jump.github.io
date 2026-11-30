@@ -1,875 +1,293 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <!-- Primary Meta Tags -->
-  <meta name="title" content="Concurrent Image Understanding and Generation - Self-Correcting Coupled Markov Jump Processes">
-  <meta name="description" content="Self-Correcting Coupled Markov Jump Processes (SC-CMJP) for joint image editing and understanding. Novel training-free sampler achieving state-of-the-art performance on joint image understanding and editing, maze and nonogram solving.">
-  <meta name="keywords" content="image editing and understanding, joint multimodal generation, discrete diffusion, masked diffusion models, visual reasoning, coupled markov processes, self-correction">
-  <meta name="author" content="Minh-Quan Le, Armand Comas, Alexandros Lattas, Stylianos Moschoglou, Pedro Vélez, Amit Raj, Aaron Germuth, Thabo Beeler, Dimitris Samaras, Di Qiu">
-  <meta name="robots" content="index, follow">
-  <meta name="language" content="English">
-  
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Google">
-  <meta property="og:title" content="Concurrent Image Understanding and Generation: Self-Correcting Coupled Markov Jump Processes">
-  <meta property="og:description" content="Self-Correcting Coupled Markov Jump Processes for Concurrent Image Understanding and Generation. A novel training-free sampler achieving state-of-the-art performance on joint image understanding and editing, maze and nonogram solving.">
-  <meta property="og:url" content="https://coupled-jump.github.io">
-  <meta property="og:image" content="https://coupled-jump.github.io/static/images/teaser_v2.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="PAPER_TITLE - Research Preview">
-  <meta property="article:published_time" content="2026-05-01T00:00:00.000Z">
-  <meta property="article:author" content="Minh-Quan Le">
-  <meta property="article:section" content="Research">
-  <meta property="article:tag" content="KEYWORD1">
-  <meta property="article:tag" content="KEYWORD2">
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@Google">
-  <meta name="twitter:creator" content="@minhquanlecs">
-  <meta name="twitter:title" content="Concurrent Image Understanding and Generation: Self-Correcting Coupled Markov Jump Processes">
-  <meta name="twitter:description" content="Self-Correcting Coupled Markov Jump Processes for Concurrent Image Understanding and Generation. A novel training-free sampler achieving state-of-the-art performance on joint image understanding and editing, maze and nonogram solving.">
-  <meta name="twitter:image" content="https://coupled-jump.github.io/static/images/teaser_v2.jpg">
-  <meta name="twitter:image:alt" content="PAPER_TITLE - Research Preview">
-
-  <!-- Academic/Research Specific -->
-  <meta name="citation_title" content="Concurrent Image Understanding and Generation: Self-Correcting Coupled Markov Jump Processes">
-  <meta name="citation_author" content="Le, Minh-Quan">
-  <meta name="citation_author" content="Comas, Armand">
-  <meta name="citation_author" content="Lattas, Alexandros">
-  <meta name="citation_author" content="Moschoglou, Stylianos">
-  <meta name="citation_author" content="Vélez, Pedro">
-  <meta name="citation_author" content="Raj, Amit">
-  <meta name="citation_author" content="Germuth, Aaron">
-  <meta name="citation_author" content="Beeler, Thabo">
-  <meta name="citation_author" content="Samaras, Dimitris">
-  <meta name="citation_author" content="Qiu, Di">
-  <meta name="citation_publication_date" content="2026">
-  <meta name="citation_conference_title" content="arXiv">
-  <meta name="citation_pdf_url" content="https://coupled-jump.github.io/static/pdfs/paper.pdf">
-  
-  <!-- Additional SEO -->
-  <meta name="theme-color" content="#2563eb">
-  <meta name="msapplication-TileColor" content="#2563eb">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  
-  <!-- Preconnect for performance -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://ajax.googleapis.com">
-  <link rel="preconnect" href="https://documentcloud.adobe.com">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-
-
-  <title>Concurrent Image Understanding and Generation: Self-Correcting Coupled Markov Jump Processes | Google</title>
-  
-  <!-- Favicon and App Icons -->
-  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link rel="apple-touch-icon" href="static/images/favicon.ico">
-  
-  <!-- Critical CSS - Load synchronously -->
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-  
-  <!-- Non-critical CSS - Load asynchronously -->
-  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  
-  <!-- Fallback for browsers that don't support preload -->
-  <noscript>
-    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  </noscript>
-  
-  <!-- Fonts - Optimized loading -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Defer non-critical JavaScript -->
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
-  <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.min.js"></script>
-  <script defer src="static/js/bulma-slider.min.js"></script>
-  <script defer src="static/js/index.js"></script>
-  
-  <!-- Structured Data for Academic Papers -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    "headline": "Concurrent Image Understanding and Generation: Self-Correcting Coupled Markov Jump Processes",
-    "description": "Self-Correcting Coupled Markov Jump Processes (SC-CMJP) for joint image editing and understanding with state-of-the-art performance.",
-    "author": [
-      {"@type": "Person", "name": "Minh-Quan Le", "affiliation": {"@type": "Organization", "name": "Google"}},
-      {"@type": "Person", "name": "Armand Comas", "affiliation": {"@type": "Organization", "name": "Google"}},
-      {"@type": "Person", "name": "Alexandros Lattas", "affiliation": {"@type": "Organization", "name": "Google"}},
-      {"@type": "Person", "name": "Stylianos Moschoglou", "affiliation": {"@type": "Organization", "name": "Google"}},
-      {"@type": "Person", "name": "Pedro Vélez", "affiliation": {"@type": "Organization", "name": "Google DeepMind"}},
-      {"@type": "Person", "name": "Amit Raj", "affiliation": {"@type": "Organization", "name": "Google DeepMind"}},
-      {"@type": "Person", "name": "Aaron Germuth", "affiliation": {"@type": "Organization", "name": "Google"}},
-      {"@type": "Person", "name": "Thabo Beeler", "affiliation": {"@type": "Organization", "name": "Google"}},
-      {"@type": "Person", "name": "Dimitris Samaras", "affiliation": {"@type": "Organization", "name": "Stony Brook University"}},
-      {"@type": "Person", "name": "Di Qiu", "affiliation": {"@type": "Organization", "name": "Google"}}
-    ],
-    "datePublished": "2026-01-01",
-    "publisher": {"@type": "Organization", "name": "arXiv"},
-    "url": "https://coupled-jump.github.io",
-    "image": "https://coupled-jump.github.io/static/images/teaser_v2.jpg",
-    "keywords": ["image editing", "multimodal generation", "diffusion models", "image understanding", "visual reasoning", "coupled markov processes"],
-    "abstract": "Human cognition does not separate understanding and generation. We bring this coupled loop to artificial systems through Self-Correcting Coupled Markov Jump Processes (SC-CMJP). We introduce CO²Jump, a novel training-free single-pass sampler for joint multimodal generation achieving best joint performance for image understanding, editing, maze and nonogram solving.",
-    "isAccessibleForFree": true,
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "mainEntity": {"@type": "WebPage", "@id": "https://coupled-jump.github.io"},
-    "about": [
-      {"@type": "Thing", "name": "Image Editing"},
-      {"@type": "Thing", "name": "Multimodal Generation"},
-      {"@type": "Thing", "name": "Diffusion Models"}
-    ]
-  }
-  </script>
-  
-  <!-- Website/Organization Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Google",
-    "url": "https://google.com",
-    "logo": "https://coupled-jump.github.io/static/images/favicon.ico",
-    "sameAs": [
-      "https://twitter.com/Google",
-      "https://github.com/google-research"
-    ]
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CO₂Jump · Concurrent Image Understanding and Generation (NeurIPS 2026)</title>
+<meta name="description" content="Self-Correcting Coupled Markov Jump Processes (SC-CMJP) and CO₂Jump: a training-free sampler that generates text and images concurrently, so each modality steers and corrects the other. NeurIPS 2026.">
+<meta name="keywords" content="joint multimodal generation, masked diffusion models, image editing, grounding, visual reasoning, coupled Markov jump processes, self-correction">
+<meta name="author" content="Minh-Quan Le, Armand Comas, Alexandros Lattas, Stylianos Moschoglou, Pedro Vélez, Amit Raj, Aaron Germuth, Thabo Beeler, Dimitris Samaras, Di Qiu">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Concurrent Image Understanding and Generation: Self-Correcting Coupled Markov Jump Processes">
+<meta property="og:description" content="Text and image, generated together: each modality steers and corrects the other inside every denoising step. NeurIPS 2026.">
+<meta property="og:url" content="https://coupled-jump.github.io">
+<meta property="og:image" content="https://coupled-jump.github.io/static/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@minhquanlecs">
+<meta name="twitter:image" content="https://coupled-jump.github.io/static/img/og.jpg">
+<meta name="citation_title" content="Concurrent Image Understanding and Generation: Self-Correcting Coupled Markov Jump Processes">
+<meta name="citation_author" content="Le, Minh-Quan"><meta name="citation_author" content="Comas, Armand"><meta name="citation_author" content="Lattas, Alexandros"><meta name="citation_author" content="Moschoglou, Stylianos"><meta name="citation_author" content="Vélez, Pedro"><meta name="citation_author" content="Raj, Amit"><meta name="citation_author" content="Germuth, Aaron"><meta name="citation_author" content="Beeler, Thabo"><meta name="citation_author" content="Samaras, Dimitris"><meta name="citation_author" content="Qiu, Di">
+<meta name="citation_publication_date" content="2026"><meta name="citation_conference_title" content="Advances in Neural Information Processing Systems (NeurIPS)">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2607.13188">
+<meta name="theme-color" content="#0f1d36">
+<link rel="icon" href="static/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="static/media/hiker.jpg">
+<style>
+:root{
+  --navy-900:#0b1630;--navy:#1f3a5f;--ink:#18202f;--ink2:#4a5568;--muted:#6b7585;--line:#e3e8ef;--bg:#f5f7fb;--card:#fff;
+  --txt:#e8692e;--txt-t:#fdefe6;--img:#2a78d6;--img-t:#e6f0fc;--birth:#11a585;--birth-t:#e2f7f0;--death:#c2185b;--death-t:#fbe4ee;
+  --gold:#f5b83d;--mask:#c9cfd8;--r:18px;--shadow:0 10px 30px -12px rgba(15,29,54,.25);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--img);text-decoration:none}a:hover{text-decoration:underline}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.co2{font-weight:800;white-space:nowrap}.co2 sub{font-size:.62em;color:var(--txt)}
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#2b4f86 0,transparent 60%),radial-gradient(900px 500px at -10% 10%,#3a2a6a 0,transparent 55%),var(--navy-900);color:#fff;padding:64px 0 150px;position:relative;overflow:hidden}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,184,61,.14);border:1px solid rgba(245,184,61,.5);color:var(--gold);font-weight:800;letter-spacing:.06em;font-size:13px;padding:6px 14px;border-radius:999px;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,4.4vw,52px);line-height:1.12;margin:18px 0 10px;font-weight:900;letter-spacing:-.02em}
+.hero h1 .hl{background:linear-gradient(90deg,#ffb38a,#ff7eb3 50%,#8ec5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(16px,1.6vw,20px);color:#c9d6ee;max-width:820px;margin:0 0 22px}
+.authors{font-size:16.5px;color:#e8eefc;max-width:980px}.authors a{color:#e8eefc;border-bottom:1px dotted rgba(255,255,255,.35)}.authors a:hover{text-decoration:none;border-color:#fff}
+.authors sup{color:#9fb3d8;font-size:.7em;margin-left:1px}
+.affil{color:#9fb3d8;font-size:14.5px;margin:6px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:700;font-size:15px;transition:.15s}
+.btn:hover{background:#fff;color:var(--navy-900);text-decoration:none;transform:translateY(-1px)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn.primary{background:#fff;color:var(--navy-900)}.btn.primary:hover{background:var(--gold)}
+.teaser{margin-top:-120px;position:relative;z-index:2}
+.player{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}
+.player video{width:100%;aspect-ratio:2152/706;background:#edf0f5;object-fit:contain}
+.caption{color:var(--ink2);font-size:15.5px;margin:14px 4px 0}
+.legend{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink2)}
+.tk{display:inline-block;border-radius:4px;padding:0 6px;font-weight:700;font-size:13px;line-height:20px}
+.tk.m{width:12px;height:14px;background:var(--mask);padding:0;vertical-align:-2px}
+.tk.n{background:var(--birth-t);color:#065e4a;box-shadow:inset 0 0 0 1.5px var(--birth)}
+.tk.d{background:var(--death-t);color:var(--death);box-shadow:inset 0 0 0 1.5px var(--death)}
+section{padding:72px 0 0}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--img);margin:0}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.2;margin:6px 0 16px;letter-spacing:-.015em;font-weight:850}
+.lead{font-size:18px;color:var(--ink2);max-width:860px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h3{margin:12px 0 6px;font-size:19px}.card p{margin:0;color:var(--ink2);font-size:15.5px}
+.ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:20px}
+.ic.t{background:var(--txt-t);color:var(--txt)}.ic.i{background:var(--img-t);color:var(--img)}.ic.s{background:var(--death-t);color:var(--death)}
+.strip{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}
+.strip i{width:16px;height:16px;border-radius:4px;background:var(--mask);animation:tok 6s infinite}
+@keyframes tok{0%,12%{background:var(--mask);box-shadow:none}18%{background:var(--birth-t);box-shadow:inset 0 0 0 2px var(--birth)}30%,62%{background:#9aa6b8}68%{background:var(--death-t);box-shadow:inset 0 0 0 2px var(--death)}74%{background:var(--mask);box-shadow:none}82%{background:var(--birth-t);box-shadow:inset 0 0 0 2px var(--birth)}92%,100%{background:#5a6b85;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.strip i{animation:none}}
+.figure{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:22px}
+.figure img{width:100%;height:auto;border-radius:10px}
+.figure .cap{font-size:15px;color:var(--ink2);margin:12px 4px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.step{border-left:4px solid var(--txt);background:var(--card);border-radius:10px;padding:14px 16px;font-size:15.5px;color:var(--ink2)}
+.step b{color:var(--ink)}.step:nth-child(2){border-color:var(--img)}.step:nth-child(3){border-color:var(--death)}
+.abstract{font-size:17px;color:var(--ink2);text-align:justify;hyphens:auto}
+.tabs{display:inline-flex;background:#e9edf4;border-radius:999px;padding:4px;gap:4px;margin:6px 0 18px;flex-wrap:wrap}
+.tab{border:0;background:transparent;padding:9px 20px;border-radius:999px;font:700 15px Inter,sans-serif;color:var(--ink2);cursor:pointer}
+.tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.prompt{font-size:16.5px;color:var(--ink);margin:14px 4px 0;font-style:italic;min-height:1.6em}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:16px}
+.thumb{border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:#fff;padding:0;transition:.12s}
+.thumb img{width:100%;aspect-ratio:1;object-fit:cover}
+.thumb:hover{transform:translateY(-2px)}.thumb.on{border-color:var(--img);box-shadow:0 0 0 3px var(--img-t)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+th,td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line)}th{background:#f0f3f8;font-weight:800;font-size:13.5px;color:var(--ink2)}
+td:first-child,th:first-child{text-align:left}
+tr.ours td{background:#eef4ff;font-weight:800}
+.data{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.stat .n{font-size:30px;font-weight:900;letter-spacing:-.02em}.stat .l{font-weight:800}.stat p{margin:4px 0 0;color:var(--ink2);font-size:14.5px}
+.stat.e .n{color:#2f8a50}.stat.m .n{color:#8a6400}.stat.o .n{color:#1f7f95}
+pre{background:#0f1d36;color:#e7edf8;border-radius:var(--r);padding:20px;overflow:auto;font-size:13.5px;line-height:1.55;position:relative}
+.copy{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:5px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+.code{background:#0f1d36;color:#e7edf8;border-radius:12px;padding:14px 16px;font-size:13.5px;overflow:auto;margin:10px 0 0}
+.code .c{color:#8aa0c8}
+footer{padding:56px 0 40px;color:var(--muted);font-size:14px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 26px}
+.more a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font-weight:600;font-size:14.5px}
+.more a span{display:block;color:var(--muted);font-weight:500;font-size:13px}
+@media (max-width:860px){.cards,.steps,.grid2,.data,.more{grid-template-columns:1fr}.hero{padding-bottom:120px}}
+</style>
 </head>
 <body>
 
-
-  <!-- Scroll to Top Button -->
-  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up"></i>
-  </button>
-
-  <!-- More Works Dropdown -->
-  <div class="more-works-container">
-    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View More Works from Our Lab">
-      <i class="fas fa-flask"></i>
-      More Works
-      <i class="fas fa-chevron-down dropdown-arrow"></i>
-    </button>
-    <div class="more-works-dropdown" id="moreWorksDropdown">
-      <div class="dropdown-header">
-        <h4>More Works from Our Lab</h4>
-        <button class="close-btn" onclick="toggleMoreWorks()">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="works-list">
-        <!-- TODO: Replace with your lab's related works -->
-        <a href="https://openreview.net/forum?id=wSfc8mDEjM" class="work-item" target="_blank">
-          <div class="work-info">
-            <!-- TODO: Replace with actual paper title -->
-            <h5>PISCES: Annotation-free Text-to-Video Post-Training via Optimal Transport-Aligned Rewards</h5>
-            <!-- TODO: Replace with venue and year -->
-            <span class="work-venue">ICML 2026</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-        <!-- TODO: Add more related works or remove extra items -->
-        <a href="https://cvlab-stonybrook.github.io/NewtonRewards/" class="work-item" target="_blank">
-          <div class="work-info">
-            <h5>What about gravity in video generation? Post-Training Newton's Laws with Verifiable Rewards</h5>
-            <span class="work-venue">2025</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-        <a href="https://arxiv.org/abs/2607.23687" class="work-item" target="_blank">
-          <div class="work-info">
-            <h5>GNM Head: A Generative aNthropometric Model of the human head</h5>
-            <span class="work-venue">2026</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-      </div>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">★ NeurIPS 2026</span>
+    <h1>Concurrent Image Understanding and Generation:<br><span class="hl">Self-Correcting Coupled Markov Jump Processes</span></h1>
+    <p class="sub">Text and image, generated <b>together</b>. Inside every denoising step, each modality steers the other, and contradictions are repaired by remasking.</p>
+    <div class="authors">
+      <a href="https://minhquanlecs.github.io/">Minh-Quan Le</a><sup>1,3,†</sup>,
+      <a href="https://scholar.google.com/citations?user=KuczusYAAAAJ&hl=en">Armand Comas</a><sup>1</sup>,
+      <a href="https://alexlattas.com/">Alexandros Lattas</a><sup>1</sup>,
+      <a href="https://moschoglou.com/">Stylianos Moschoglou</a><sup>1</sup>,
+      <a href="https://scholar.google.com/citations?user=GuOzLq0AAAAJ&hl=en">Pedro Vélez</a><sup>2</sup>,
+      <a href="https://amitraj93.github.io/">Amit Raj</a><sup>2</sup>,
+      <a href="https://scholar.google.com/citations?user=DWHGBT8AAAAJ&hl=en">Aaron Germuth</a><sup>1</sup>,
+      <a href="https://thabobeeler.com/">Thabo Beeler</a><sup>1</sup>,
+      <a href="https://scholar.google.com/citations?user=BxbKTYkAAAAJ&hl=en">Dimitris Samaras</a><sup>3</sup>,
+      <a href="https://sylqiu.github.io/">Di Qiu</a><sup>1</sup>
+    </div>
+    <p class="affil"><sup>1</sup>Google &nbsp; <sup>2</sup>Google DeepMind &nbsp; <sup>3</sup>Stony Brook University &nbsp;·&nbsp; <sup>†</sup>Work done while a student researcher at Google</p>
+    <div class="btns">
+      <a class="btn primary" href="https://arxiv.org/abs/2607.13188"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9z"/></svg>Paper</a>
+      <a class="btn" href="https://github.com/coupled-jump/sc-cmjp"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>Code</a>
+      <a class="btn" href="https://huggingface.co/lmquan/SC-CMJP-Edit">🤗 Model</a>
+      <a class="btn" href="https://huggingface.co/datasets/lmquan/JFull-1.4M">🤗 Data</a>
+      <a class="btn" href="https://www.alphaxiv.org/abs/2607.13188"><svg viewBox="0 0 24 24"><path d="M4 4h16v2H4zm0 7h16v2H4zm0 7h10v2H4z"/></svg>alphaXiv</a>
+      <a class="btn" href="https://neurips.cc/virtual/2026/poster/154281"><svg viewBox="0 0 24 24"><path d="M3 3h18v14H3zm2 2v10h14V5zM8 19h8v2H8z"/></svg>Poster</a>
     </div>
   </div>
+</header>
 
-  <main id="main-content">
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <!-- TODO: Replace with your paper title -->
-            <h1 class="title is-3 publication-title">Concurrent Image Understanding and Generation:<br> Self-Correcting Coupled Markov Jump Processes</h1>
-            <div class="is-size-5 publication-authors">
-              <!-- TODO: Replace with your paper authors and their personal links -->
-              <span class="author-block">
-                <a href="https://minhquanlecs.github.io/" target="_blank">Minh-Quan Le</a><sup>1,3,&dagger;</sup>,</span>
-                <span class="author-block">
-                  <a href="https://scholar.google.com/citations?user=KuczusYAAAAJ&hl=en" target="_blank">Armand Comas</a><sup>1</sup>,</span>
-                  <span class="author-block">
-                    <a href="https://alexlattas.com/" target="_blank">Alexandros Lattas</a><sup>1</sup>,
-                  </span>
-                    <span class="author-block">
-                      <a href="https://moschoglou.com/" target="_blank">Stylianos Moschoglou</a><sup>1</sup>,
-                    </span>
-                      <span class="author-block">
-                        <a href="https://scholar.google.com/citations?user=GuOzLq0AAAAJ&hl=en" target="_blank">Pedro Vélez</a><sup>2</sup>,
-                      </span>
-                      <span class="author-block">
-                        <a href="https://amitraj93.github.io/" target="_blank">Amit Raj</a><sup>2</sup>,
-                      </span>
-                        <span class="author-block">
-                          <a href="https://scholar.google.com/citations?user=DWHGBT8AAAAJ&hl=en" target="_blank">Aaron Germuth</a><sup>1</sup>,</span>
-                            <span class="author-block">
-                              <a href="https://thabobeeler.com/" target="_blank">Thabo Beeler</a><sup>1</sup>,</span>
-                              <span class="author-block">
-                                <a href="https://scholar.google.com/citations?user=BxbKTYkAAAAJ&hl=en" target="_blank">Dimitris Samaras</a><sup>3</sup>,</span>
-                                  <span class="author-block">
-                                    <a href="https://sylqiu.github.io/" target="_blank">Di Qiu</a><sup>1</sup></span>
-                  </div>
-
-                  <div class="is-size-5 publication-authors">
-                    <!-- TODO: Replace with your institution and conference/journal info -->
-                    <span class="author-block"><sup>1</sup>Google, <sup>2</sup>Google DeepMind, <sup>3</sup>Stony Brook University<br>NeurIPS 2026</span>
-                    <!-- TODO: Remove this line if no equal contribution -->
-                    <span class="eql-cntrb"><small><br><sup>&dagger;</sup>Work done while being a student researcher at Google</small></span>
-                  </div>
-
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-                         <!-- TODO: Update with your arXiv paper ID -->
-                      <span class="link-block">
-                        <a href="static/pdfs/sc_cmjp.pdf" target="_blank"
-                        class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                          <i class="fas fa-file-pdf"></i>
-                        </span>
-                        <span>Paper</span>
-                      </a>
-                    </span>
-
-                  <!-- TODO: Replace with your GitHub repository URL -->
-                  <span class="link-block">
-                    <a href="https://github.com/coupled-jump" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code (coming soon)</span>
-                  </a>
-                </span>
-                
-                <span class="link-block">
-                  <a href="https://www.alphaxiv.org/abs/2607.13188"
-                     target="_blank"
-                     rel="noopener noreferrer"
-                     class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <img
-                        src="static/images/alphaxiv_logo.png"
-                        alt="alphaXiv"
-                        style="width: 18px; height: 18px; object-fit: contain;">
-                    </span>
-                    <span>alphaXiv</span>
-                  </a>
-                </span>                   
-                <!-- TODO: Update with your arXiv paper ID -->
-                <span class="link-block">
-                  <a href="https://arxiv.org/abs/2607.13188" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span>
-                </a>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- Teaser video-->
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <!-- TODO: Replace with your teaser video -->
-        <!-- <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/000155856.jpg" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/91_teaser.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-      <h3 class="subtitle has-text-centered">
-        Add a person walking along the dirt path, facing toward the ocean, wearing a backpack and casual hiking clothes.
-      </h3> -->
-      <img src="static/images/teaser.gif" alt="Second research result visualization" loading="lazy"/>
-      <img src="static/images/teaser_v2.jpg" alt="Second research result visualization" loading="lazy"/>
-      <!-- TODO: Replace with your video description -->
-      <h2 class="subtitle has-text-justified">
-        <p><strong><code>CO<sub>2</sub>Jump</code> in action: text and image co-author the answer.</strong> Three trajectories of <code>CO<sub>2</sub>Jump</code> on image editing, maze, and nonogram solving, showing the joint state at an intermediate step <em>t</em> and at the final step. The image-editing panel highlights the core mechanism: at step <em>t</em> the text branch has already begun committing a <em>target</em>-image bounding box in text for the new object <em>person</em>; by the final step the image branch has placed the hiker <em>exactly</em> inside the finalized box (we overlay the bounding boxes from generated text on edited image). The text branch <em>plans</em> where the edit should land, and the image branch <em>executes</em> that plan within the same denoising trajectory &mdash; no second forward pass, no external grounder. Maze and Nonogram show the same coupled-refinement pattern: partial-path and partial cell-fill commitments at step <em>t</em> converge with their text-side answers by the final step.</p>
-      </h2>
-    </div>
-  </div>
-</section>
-<!-- End teaser video -->
-
-<!-- Paper abstract -->
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <!-- TODO: Replace with your paper abstract -->
-          <p>
-          Human cognition does not separate understanding and generation. A teacher at a whiteboard speaks and draws <em>together</em>, each modality reshapes the other. In this paper, we bring this coupled loop to artificial systems. Masked Diffusion Models (MDMs) are ideally suited to this task, yet existing samplers either decode text and image interleavedly or independently update them in parallel branches that share only previous-step history, but not the other modality's latest decisions <em>within</em> the same step; combined with MDMs' inability to remask, cross-modal contradictions are neither detected nor repaired. We introduce <strong>Self-Correcting Coupled Markov Jump Processes (SC-CMJP)</strong>, a framework in which one modality's transition rates are functionals of the other modality's confidence score, as weighted by cross-modal attention. Furthermore, a remasking jump retracts commitments the moment cross-modal evidence turns against them. In conjunction with SC-CMJP, we introduce <code>CO<sub>2</sub>Jump</code> (Self-<u>CO</u>rrecting <u>CO</u>upled <u>Jump</u>), a novel training-free single-pass sampler for joint multimodal geneneration. For training and evaluation purposes, we have created and will release three large-scale joint multimodal generation corpora: <span style="font-variant: small-caps;">JEdit-1M</span>, <span style="font-variant: small-caps;">JMaze-200K</span>, <span style="font-variant: small-caps;">JNono-200K</span>, with matching in- and out-of-distribution benchmarks. <code>CO<sub>2</sub>Jump</code> achieves best joint performance for image understanding and editing as well as visual reasoning (maze and nonogram solving). The performance of the sampler scales monotonically with the number of denoising steps, evidence that the benefits of cross-modal coupling <em>compound</em> across the trajectory.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End paper abstract -->
-
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title">Self-Correcting Coupled Markov Jump Processes</h2>
-      <img src="static/images/method_v3.jpg" alt="SC-CMJP sampler step" loading="lazy" />
-      <h2 class="content has-text-justified">
-        <p><strong><code>CO<sub>2</sub>Jump</code> sampler.</strong> A single denoising step from <strong>z</strong><sub>t</sub> to <strong>z</strong><sub>s</sub>. From one forward pass, the model produces per-token Self-Confidence for both modalities; cross-modal attention <strong>A</strong><sup>image&rarr;text</sup><sub>t</sub> propagates text confidence to image positions, and an entropy-based gate &lambda; mixes self and cross signals into Coupled Confidence. The <em>Death</em> jump remasks the lowest-confidence committed tokens, and the <em>Birth</em> jump reveals the highest-confidence masked tokens under the noise schedule.</p>
-      </h2>
-    </div>
-  </div>
-</section>
-
-<section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title">Datasets and Benchmarks for Joint Multimodal Generation</h2>
-      <img src="static/images/dataset_creation.jpg" alt="SC-CMJP sampler step" loading="lazy" />
-      <h2 class="content has-text-justified">
-        <p><strong>Dataset curation pipeline.</strong> For <span style="font-variant: small-caps;">JEdit-1M</span>, raw editing pairs are augmented by an oracle Qwen3-VL-235B that produces both the per-image scene-graph understanding and the thinking trace. For <span style="font-variant: small-caps;">JMaze-200K</span> and <span style="font-variant: small-caps;">JNono-200K</span>, source/target images and the structured understanding are produced algorithmically.</p>
-      </h2>
-      <img src="static/images/dataset_example.jpg" alt="SC-CMJP sampler step" loading="lazy" />
-      <h2 class="content has-text-justified">
-        <p><strong><span style="font-variant: small-caps;">JEdit-1M</span> training sample.</strong> A natural-language edit prompt (bottom) paired with the source and target images (right), the oracle Qwen3-VL-235B thinking trace, and the per-panel source/target scene-graph understanding. The bounding boxes and labels from MLLM's grounding solution are overlaid on the corresponding images.</p>
-      </h2>
-    </div>
-  </div>
-</section>
-
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title">Scaling Sampling Steps</h2>
-      <img src="static/images/scaling_nfe.jpg" alt="Scaling sampling steps" loading="lazy" />
-      <h2 class="content has-text-justified">
-        <p>Sweeping NFE from 8 to 512, <code>CO<sub>2</sub>Jump</code> is the only sampler that improves <em>monotonically</em> on both metrics: ImgEditBench rises from 1.72 to 1.93 and overall mAP from 0.074 to 0.369. Single-modality baselines plateau and regress at high NFE, and MMaDA-Parallel <em>degrades</em> from 1.52 to 1.44, its uncoupled schedule cannot productively use additional steps. The gap also widens: at 8 NFE the four methods sit within 0.009 mAP, but at 512 NFE <code>CO<sub>2</sub>Jump</code> is +0.015 / +0.016 / +0.034 ahead of MDM / ReMDM / MMaDA-Parallel. Coupling <em>compounds</em> across steps rather than saturating.</p>
-      </h2>
-    </div>
-  </div>
-</section>
-
-<section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title">Qualitative Trajectories Expose the Uncoupling Failure Mode</h2>
-      <img src="static/images/maze_nonogram_visualization.jpg" alt="Qualitative results" loading="lazy" />
-      <h2 class="content has-text-justified">
-        <p>Every baseline violates at least one Nonogram clue (red <span style="color: red;">&#10008;</span>), while <code>CO<sub>2</sub>Jump</code> satisfies all clues; on the maze, baselines wander into wrong corridors or cut through walls and <code>CO<sub>2</sub>Jump</code> reproduces the ground-truth path. The right column exposes <em>why</em>: by step 160 of MDM's trajectory the text answer is correct but the image has drifted onto a different path, because under MDM's independence factorization the image branch never sees the latest committed text. <code>CO<sub>2</sub>Jump</code>'s chain-rule decomposition propagates each text commitment into image scoring at the same step, so both modalities converge on the same solution.</p>
-      </h2>
-    </div>
-  </div>
-</section>
-
-
-<!-- Image carousel -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title">Joint Image Editing and Understanding with <strong><code>CO<sub>2</sub>Jump</code></h2>
-      <div id="results-carousel" class="carousel results-carousel">
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/000320977.jpg" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/112.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-          Add a deer standing near the edge of the snow-covered forest on the right side of the image, close to the leaning tree.
-        </h2>        
-      </div>
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/000023506.jpg" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/226.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-          Change the background in the image from a lush, green forest and grassland to a snowy tundra landscape.
-        </h2>        
-      </div>
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/000125904.jpg" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/232.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-         Change the street view visible in the car's side mirror to a beautiful coastal scene with a sandy beach and ocean waves.
-        </h2>        
-      </div>  
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/000265699.jpg" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/254.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-         Change the forest in the picture from autumn to spring.
-        </h2>        
-      </div> 
-
-      <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/000000265.jpg" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/476.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-         Remove the white rabbit sitting on the cabbage.
-        </h2>        
-      </div> 
-
-
-      <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/000015317.jpg" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/545.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-         Replace the human in the image with a giant pumpkin.
-        </h2>        
-      </div> 
-
-
-      <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/000018060.jpg" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/546.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-         Replace the human in the image with a large, colorful beach ball.
-        </h2>        
-      </div> 
-
-      <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/000094249.jpg" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/549.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-         Replace the human in the image with a cactus.
-        </h2>        
-      </div> 
-
-  </div>
+<main>
+<div class="wrap teaser">
+  <div class="player"><video id="teaser" src="static/media/hiker.mp4" poster="static/media/hiker.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+  <p class="caption"><span class="co2">CO<sub>2</sub>Jump</span> in action. The text branch writes the reasoning and a SOURCE/TARGET scene graph. Its box for the new <b>person</b> appears while the image is still noise, and the image branch then draws the hiker exactly inside it. The last frame overlays the boxes from the model's own text. &nbsp;<span class="legend"><span><i class="tk m"></i> masked</span><span class="tk n">revealed</span><span class="tk d">remasked</span></span></p>
 </div>
-</div>
-</section>
-<!-- End image carousel -->
 
-
-
-<!-- Image carousel -->
-<section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title">Maze Solving with <strong><code>CO<sub>2</sub>Jump</code></h2>
-      <div id="results-carousel" class="carousel results-carousel">
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/maze_000104_input.png" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/maze_000104.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-        <code>&lt;map&gt; ... &lt;/map&gt; &lt;origin&gt; (1, 3) &lt;/origin&gt; &lt;target&gt; (3, 1) &lt;/target&gt;</code>
-
-        </h2>        
-      </div>
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/maze_000160_input.png" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/maze_000160.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-        <code>&lt;map&gt; ... &lt;/map&gt; &lt;origin&gt; (1, 1) &lt;/origin&gt; &lt;target&gt; (3, 3) &lt;/target&gt;</code>
-
-        </h2>        
-      </div>
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/maze_000236_input.png" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/maze_000236.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-        <code>&lt;map&gt; ... &lt;/map&gt; &lt;origin&gt; (0, 9) &lt;/origin&gt; &lt;target&gt; (10, 4) &lt;/target&gt;</code>
-          </target_end>
-        </h2>        
-      </div>  
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/maze_000292_input.png" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/maze_000292.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-        <code>&lt;map&gt; ... &lt;/map&gt; &lt;origin&gt; (0, 3) &lt;/origin&gt; &lt;target&gt; (9, 13) &lt;/target&gt;</code>
-        </target_end>
-        </h2>        
-      </div> 
-
-      <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/maze_000322_input.png" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/maze_000322.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-          <code>&lt;map&gt; ... &lt;/map&gt; &lt;origin&gt; (14, 12) &lt;/origin&gt; &lt;target&gt; (2, 2) &lt;/target&gt;</code>
-        </h2>        
-      </div> 
-
-
-      <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/maze_000336_input.png" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/maze_000336.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-          <code>&lt;map&gt; ... &lt;/map&gt; &lt;origin&gt; (1, 1) &lt;/origin&gt; &lt;target&gt; (8, 10) &lt;/target&gt;</code>
-        </h2>        
-      </div> 
-
-
-      <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/maze_000368_input.png" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/maze_000368.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-          <code>&lt;map&gt; ... &lt;/map&gt; &lt;origin&gt; (0, 7) &lt;/origin&gt; &lt;target&gt; (11, 11) &lt;/target&gt;</code>
-        </h2>        
-      </div> 
-
-      <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/maze_000390_input.png" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/maze_000390.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-          <code>&lt;map&gt; ... &lt;/map&gt; &lt;origin&gt; (11,12) &lt;/origin&gt; &lt;target&gt; (15,0) &lt;/target&gt;</code>
-        </h2>        
-      </div> 
-
+<section id="tldr"><div class="wrap">
+  <p class="kicker">TL;DR</p>
+  <h2>One trajectory, two modalities, mutual correction</h2>
+  <p class="lead">Masked diffusion models can update text and image tokens in the same step, yet existing samplers decode them one after another, or in parallel without sharing each other's latest decisions. <span class="co2">CO<sub>2</sub>Jump</span> couples them <i>inside</i> every step. It is training-free and needs a single pass.</p>
+  <div class="cards">
+    <div class="card"><div class="ic t">⇄</div><h3>Concurrent</h3><p>Reasoning, grounded understanding and the edited image are produced in one joint denoising trajectory, not as separate calls.</p>
+      <div class="strip" aria-hidden="true"><i></i><i style="animation-delay:-1s"></i><i style="animation-delay:-2.2s"></i><i style="animation-delay:-.4s"></i><i style="animation-delay:-3.1s"></i><i style="animation-delay:-1.7s"></i><i style="animation-delay:-4.4s"></i><i style="animation-delay:-2.8s"></i><i style="animation-delay:-.9s"></i><i style="animation-delay:-5.2s"></i></div></div>
+    <div class="card"><div class="ic i">λ</div><h3>Coupled</h3><p>An image token is revealed when the <i>related text</i> is confident. Cross-modal attention carries that confidence, and an entropy gate decides how much to trust it.</p></div>
+    <div class="card"><div class="ic s">↺</div><h3>Self-correcting</h3><p>A <b style="color:var(--death)">death jump</b> remasks commitments that the other modality turns against, so contradictions get repaired instead of frozen.</p></div>
   </div>
-</div>
-</div>
-</section>
-<!-- End image carousel -->
+</div></section>
 
-<!-- Image carousel -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title">Nonogram Solving with <strong><code>CO<sub>2</sub>Jump</code></h2>
-      <div id="results-carousel" class="carousel results-carousel">
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/nono_000073_input.png" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/nono_000073.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-<code>&lt;size&gt; 5 &lt;/size&gt; &lt;rows&gt; 5 ; 5 ; 1,1 ; 1 ; 3 &lt;/rows&gt; &lt;cols&gt; 3,1 ; 2,2 ; 2,1 ; 3 ; 2 &lt;/cols&gt;</code>
-        </h2>        
-      </div>
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/nono_000103_input.png" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/nono_000103.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-<code>&lt;size&gt; 6 &lt;/size&gt; &lt;rows&gt; 1,3 ; 3,1 ; 1,1 ; 3 ; 1,2 ; 4 &lt;/rows&gt; &lt;cols&gt; 3,1 ; 1 ; 2,3 ; 1,3 ; 1,2,1 ; 1,1 &lt;/cols&gt;</code>
-        </h2>        
-      </div>
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/nono_000107_input.png" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/nono_000107.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-<code>&lt;size&gt; 6 &lt;/size&gt; &lt;rows&gt; 0 ; 1 ; 2 ; 1,1 ; 4 ; 5 &lt;/rows&gt; &lt;cols&gt; 2 ; 3 ; 2 ; 2 ; 1,1 ; 3 &lt;/cols&gt;</code>          </target_end>
-        </h2>        
-      </div>  
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/nono_000132_input.png" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/nono_000132.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-<code>&lt;size&gt; 7 &lt;/size&gt; &lt;rows&gt; 1 ; 3 ; 1,1,1 ; 1,1,2 ; 1,1,1 ; 5 ; 1,1,1 &lt;/rows&gt; &lt;cols&gt; 1,2 ; 2,1 ; 1,4 ; 1,1 ; 1,2 ; 3 ; 1,1,1 &lt;/cols&gt;</code>        </target_end>
-        </h2>        
-      </div> 
-
-      <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/nono_000136_input.png" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/nono_000136.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-<code>&lt;size&gt; 7 &lt;/size&gt; &lt;rows&gt; 3 ; 3,1 ; 5 ; 6 ; 5 ; 3,1 ; 5 &lt;/rows&gt; &lt;cols&gt; 1 ; 1,1,2 ; 7 ; 7 ; 4,1 ; 3 ; 5 &lt;/cols&gt;</code>        </h2>        
-      </div> 
-
-
-      <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/nono_000166_input.png" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/nono_000166.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-<code>&lt;size&gt; 8 &lt;/size&gt; &lt;rows&gt; 1,1,3 ; 3,1,2 ; 3,1,2 ; 1,1,2 ; 1,1,2 ; 1,1,1 ; 1,5 ; 1,5 &lt;/rows&gt; &lt;cols&gt; 8 ; 2 ; 2,1 ; 1,1,2 ; 2,1,2 ; 1,1,2 ; 8 ; 3,1,2 &lt;/cols&gt;</code>        </h2>        
-      </div> 
-
-
-      <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/nono_000169_input.png" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/nono_000169.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-<code>&lt;size&gt; 8 &lt;/size&gt; &lt;rows&gt; 7 ; 6 ; 2,1 ; 3 ; 4 ; 5,1 ; 3,3 ; 1,4 &lt;/rows&gt; &lt;cols&gt; 6 ; 7 ; 2,5 ; 2,3 ; 3,1,1 ; 2,2 ; 1,3 ; 2 &lt;/cols&gt;</code>        </h2>        
-      </div> 
-
-      <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <div class="carousel-image-container">
-          <div class="carousel-image">
-            <img src="static/images/nono_000219_input.png" alt="First research result visualization" loading="lazy"/>
-          </div>
-          <div class="carousel-image">
-            <img src="static/images/nono_000219.gif" alt="First research result visualization" loading="lazy"/>
-          </div>
-        </div>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-        <code>&lt;size&gt; 10 &lt;/size&gt; &lt;rows&gt; 3 ; 1,1,2 ; 2,3,1 ; 1,5 ; 5 ; 4 ; 1,1,3 ; 5,2 ; 7,1 ; 6 &lt;/rows&gt; &lt;cols&gt; 3,3 ; 1,2 ; 3 ; 4 ; 1,3 ; 3,2 ; 5,2 ; 1,5,1 ; 2,5 ; 3,5 &lt;/cols&gt;</code>
-        </h2>        
-      </div> 
-
+<section id="gallery"><div class="wrap">
+  <p class="kicker">Gallery</p>
+  <h2>Watch text and image co-author the answer</h2>
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-task="edit">Editing + grounding</button><button class="tab" data-task="maze">Maze</button><button class="tab" data-task="nonogram">Nonogram</button>
   </div>
-</div>
-</div>
-</section>
+  <div class="player"><video id="gv" muted loop playsinline preload="none" controls></video></div>
+  <p class="prompt" id="gp"></p>
+  <div class="thumbs" id="gt"></div>
+</div></section>
 
+<section id="method"><div class="wrap">
+  <p class="kicker">Method</p>
+  <h2>Self-Correcting Coupled Markov Jump Processes</h2>
+  <p class="lead">In SC-CMJP, one modality's transition rates are functions of the other modality's confidence, weighted by cross-modal attention. A remasking jump retracts a commitment as soon as cross-modal evidence turns against it.</p>
+  <div class="figure"><img src="static/img/method.jpg" alt="One CO2Jump step" loading="lazy" width="2000" height="458"></div>
+  <div class="steps">
+    <div class="step"><b>1 · Self-confidence.</b> Sample candidates for every masked text and image token (Gumbel-max) and score each by its own probability.</div>
+    <div class="step"><b>2 · Coupled assessment.</b> Attention <b>A</b><sup>image→text</sup> carries text confidence to image positions. An entropy gate λ mixes it with the image's own confidence.</div>
+    <div class="step"><b>3 · Death &amp; birth jumps.</b> Remask the least confident committed tokens, then reveal the most confident masked tokens, following the noise schedule.</div>
+  </div>
+</div></section>
 
-<!--BibTex citation -->
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <div class="bibtex-header">
-        <h2 class="title">BibTeX</h2>
-        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
-          <i class="fas fa-copy"></i>
-          <span class="copy-text">Copy</span>
-        </button>
-      </div>
-      <pre id="bibtex-code"><code>@misc{le2026concurrent,
-      title={Concurrent Image Understanding and Generation: Self-Correcting Coupled Markov Jump Processes}, 
-      author={Minh-Quan Le and Armand Comas and Alexandros Lattas and Stylianos Moschoglou and Pedro Vélez and Amit Raj and Aaron Germuth and Thabo Beeler and Dimitris Samaras and Di Qiu},
-      year={2026},
-      eprint={2607.13188},
-      archivePrefix={arXiv},
-      primaryClass={cs.LG},
-      url={https://arxiv.org/abs/2607.13188}, 
+<section id="abstract"><div class="wrap">
+  <p class="kicker">Abstract</p>
+  <p class="abstract">Human cognition does not separate understanding and generation. A teacher at a whiteboard speaks and draws <em>together</em>, and each modality reshapes the other. In this paper, we bring this coupled loop to artificial systems. Masked Diffusion Models (MDMs) are ideally suited to this task, yet existing samplers either decode text and image sequentially or update them in parallel branches that share only previous-step history, but not the other modality's latest decisions <em>within</em> the same step; combined with MDMs' inability to remask, cross-modal contradictions are neither detected nor repaired. We introduce <strong>Self-Correcting Coupled Markov Jump Processes (SC-CMJP)</strong>, a framework in which one modality's transition rates are functionals of the other modality's unmasking confidence score, as weighted by cross-modal attention. Furthermore, a remasking jump retracts commitments the moment cross-modal evidence turns against them. In conjunction with SC-CMJP, we introduce <span class="co2">CO<sub>2</sub>Jump</span> (Self-<u>Co</u>rrecting + <u>Co</u>upled + Jump), a novel training-free single-pass sampler for joint multimodal generation. For training and evaluation, we created three large-scale joint multimodal generation corpora, <span style="font-variant:small-caps">JEdit-1M</span>, <span style="font-variant:small-caps">JMaze-200K</span> and <span style="font-variant:small-caps">JNono-200K</span>, with matching in- and out-of-distribution benchmarks. <span class="co2">CO<sub>2</sub>Jump</span> achieves the best joint performance on image understanding and editing as well as on visual reasoning (maze and nonogram solving). The sampler's performance scales monotonically with the number of denoising steps, evidence that the benefits of cross-modal coupling <em>compound</em> across the trajectory.</p>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <p class="kicker">Results</p>
+  <h2>Same model, better sampler</h2>
+  <p class="lead">All samplers run on the same fine-tuned Lumina-DiMOO; only the sampler changes.</p>
+  <div class="grid2">
+    <table>
+      <tr><th>Sampler</th><th>ImgEdit ↑</th><th>mAP src ↑</th><th>mAP tgt ↑</th><th>mAP ↑</th></tr>
+      <tr><td>MDM</td><td>1.78</td><td>0.386</td><td>0.322</td><td>0.354</td></tr>
+      <tr><td>ReMDM</td><td>1.73</td><td>0.388</td><td>0.318</td><td>0.353</td></tr>
+      <tr><td>MMaDA-Parallel</td><td>1.44</td><td>0.366</td><td>0.304</td><td>0.335</td></tr>
+      <tr class="ours"><td>CO₂Jump</td><td>1.93</td><td>0.392</td><td>0.346</td><td>0.369</td></tr>
+    </table>
+    <table>
+      <tr><th>Sampler</th><th>Maze ID</th><th>Maze OOD</th><th>Nono ID</th><th>Nono OOD</th></tr>
+      <tr><td>MDM</td><td>0.461</td><td>0.312</td><td>0.110</td><td>0.050</td></tr>
+      <tr><td>ReMDM</td><td>0.229</td><td>0.032</td><td>0.002</td><td>0.000</td></tr>
+      <tr><td>MMaDA-Parallel</td><td>0.419</td><td>0.304</td><td>0.143</td><td>0.113</td></tr>
+      <tr class="ours"><td>CO₂Jump</td><td>0.469</td><td>0.320</td><td>0.167</td><td>0.175</td></tr>
+    </table>
+  </div>
+  <p class="caption">Left: ImgEdit-Bench editing score and grounded-understanding mAP@0.5:0.95. Right: joint accuracy on JMaze/JNono-Test500, where a sample counts only if text <i>and</i> image are both correct.</p>
+  <div class="figure"><img src="static/img/scaling.jpg" alt="Scaling sampling steps" loading="lazy" width="2000" height="608">
+    <p class="cap"><b>Scaling sampling steps.</b> Sweeping NFE from 8 to 512, <span class="co2">CO<sub>2</sub>Jump</span> is the only sampler that improves <em>monotonically</em> on both metrics: ImgEdit 1.72 → 1.93, overall mAP 0.074 → 0.369. MMaDA-Parallel <em>degrades</em> (1.52 → 1.44). Coupling compounds across steps instead of saturating.</p></div>
+  <div class="figure"><img src="static/img/qualitative.jpg" alt="Qualitative comparison" loading="lazy" width="2000" height="553">
+    <p class="cap"><b>Why coupling matters.</b> Every baseline violates at least one nonogram clue, and on the maze the baselines wander into wrong corridors or cut through walls. By step 160 of MDM's trajectory the text answer is right, but the image has drifted onto a different path: under independent updates, the image never sees the latest committed text.</p></div>
+</div></section>
+
+<section id="data"><div class="wrap">
+  <p class="kicker">Data</p>
+  <h2>JFull-1.4M: corpora for joint generation</h2>
+  <div class="data">
+    <div class="stat e"><div class="n">1M</div><div class="l">JEdit-1M</div><p>ImgEdit + OmniEdit edits with SOURCE/TARGET scene graphs and reasoning traces from Qwen3-VL-235B.</p></div>
+    <div class="stat m"><div class="n">200K</div><div class="l">JMaze-200K</div><p>Mazes from 6×6 to 20×20. The path is written as (r,c) coordinates and drawn on the image. Test set: 3×3–22×22.</p></div>
+    <div class="stat o"><div class="n">200K</div><div class="l">JNono-200K</div><p>Nonograms from 5×5 to 25×25. Filled cells are listed per row and painted on the grid. Test set: 3×3–27×27.</p></div>
+  </div>
+  <div class="figure"><img src="static/img/data_pipeline.jpg" alt="Dataset curation pipeline" loading="lazy" style="max-width:760px;margin:0 auto">
+    <p class="cap"><b>Curation.</b> JEdit-1M pairs are annotated by an oracle Qwen3-VL-235B with per-image scene graphs and a thinking trace. Maze and nonogram images and answers are generated algorithmically, with thinking traces from Gemini 3 Flash.</p></div>
+</div></section>
+
+<section id="code"><div class="wrap">
+  <p class="kicker">Try it</p>
+  <h2>One command</h2>
+  <div class="code mono"><span class="c"># pip install -r requirements.txt  (github.com/coupled-jump/sc-cmjp)</span><br>python scripts/infer.py --image examples/edit/hiker.jpg \<br>&nbsp;&nbsp;--prompt "Add a person walking along the dirt path, facing toward the ocean." --save_gif</div>
+</div></section>
+
+<section id="bibtex"><div class="wrap">
+  <p class="kicker">Citation</p>
+  <h2>BibTeX</h2>
+<pre id="bib"><button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('bibtxt').innerText);this.textContent='Copied!'">Copy</button><code id="bibtxt">@inproceedings{le2026concurrent,
+  title     = {Concurrent Image Understanding and Generation: Self-Correcting Coupled Markov Jump Processes},
+  author    = {Le, Minh-Quan and Comas, Armand and Lattas, Alexandros and Moschoglou, Stylianos and V{\'e}lez, Pedro and Raj, Amit and Germuth, Aaron and Beeler, Thabo and Samaras, Dimitris and Qiu, Di},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2607.13188}
 }</code></pre>
-    </div>
-</section>
-<!--End BibTex citation -->
+</div></section>
+</main>
 
-
-  <footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-
-          <p>
-            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-
-        </div>
-      </div>
-    </div>
+<footer><div class="wrap">
+  <b style="color:var(--ink)">More from our group</b>
+  <div class="more">
+    <a href="https://openreview.net/forum?id=wSfc8mDEjM">PISCES: Annotation-free Text-to-Video Post-Training via Optimal Transport-Aligned Rewards<span>ICML 2026</span></a>
+    <a href="https://cvlab-stonybrook.github.io/NewtonRewards/">What about gravity in video generation? Post-Training Newton's Laws with Verifiable Rewards<span>2025</span></a>
+    <a href="https://arxiv.org/abs/2607.23687">GNM Head: A Generative aNthropometric Model of the human head<span>2026</span></a>
   </div>
-</footer>
+  Page adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a> / <a href="https://nerfies.github.io">Nerfies</a>, licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+</div></footer>
 
-<!-- Statcounter tracking code -->
-  
-<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
-
-    <!-- End of Statcounter Code -->
-
-  </body>
-  </html>
+<script>
+const G = {
+ edit: [
+  ["deer","Add a deer standing near the edge of the snow-covered forest on the right side of the image, close to the leaning tree."],
+  ["sheep","Add a group of sheep grazing in the field near the trees on the right side of the image."],
+  ["bicycle","Add a bicycle leaning against the bench in the garden."],
+  ["tundra","Change the background in the image from a lush, green forest and grassland to a snowy tundra landscape."],
+  ["puppy_beach","Change the green grass in the background to a sandy beach with the puppy playing near the water."],
+  ["mirror_coast","Change the street view visible in the car's side mirror to a beautiful coastal scene with a sandy beach and ocean waves."],
+  ["forest_spring","Change the forest in the picture from autumn to spring."],
+  ["blue_fur","Change the animal's fur color to a bright shade of blue."],
+  ["phone_box_remove","Remove the red telephone box in the foreground."],
+  ["pumpkin","Replace the human in the image with a giant pumpkin."],
+  ["beach_ball","Replace the human in the image with a large, colorful beach ball."],
+  ["cactus","Replace the human in the image with a cactus."],
+  ["boot_mug","Replace the giant boot in the image with a large coffee mug."],
+  ["hiker","Add a person walking along the dirt path, facing toward the ocean, wearing a backpack and casual hiking clothes."],
+  ["cat_compose","Remove the radiator on the right side of the image, and change the color of the black and white cat to brown."]],
+ maze: ["000104","000160","000236","000292","000322","000336","000368","000390"].map(i=>["maze_"+i,"The text writes the path as (r,c) coordinates while the image draws it in blue, in the same trajectory."]),
+ nonogram: ["000158","000137","000107"].map(i=>["nono_"+i,"The text lists the filled cells of every row while the image paints them, both satisfying all clues."])
+};
+const gv=document.getElementById('gv'),gp=document.getElementById('gp'),gt=document.getElementById('gt');
+let cur='edit';
+function show(task,k){const [n,p]=G[task][k];gv.poster='static/media/'+n+'.jpg';gv.src='static/media/'+n+'.mp4';gv.play().catch(()=>{});
+  gp.textContent=task==='edit'?'“'+p+'”':p;[...gt.children].forEach((b,i)=>b.classList.toggle('on',i===k));}
+function tab(task){cur=task;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.task===task));
+  gt.innerHTML='';G[task].forEach(([n],k)=>{const b=document.createElement('button');b.className='thumb';b.title=n;
+    b.innerHTML='<img loading="lazy" src="static/media/'+n+'_thumb.jpg" alt="'+n+'">';b.onclick=()=>show(task,k);gt.appendChild(b);});
+  gv.removeAttribute('src');gv.poster='static/media/'+G[task][0][0]+'.jpg';gp.textContent='';}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab(b.dataset.task);show(b.dataset.task,0)});
+tab('edit');
+// Videos load and play only while visible.
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+  if(e.isIntersecting){if(v===gv&&!gv.getAttribute('src'))show(cur,0);v.play().catch(()=>{});}else v.pause();}),{threshold:.25});
+io.observe(gv);io.observe(document.getElementById('teaser'));
+</script>
+</body>
+</html>
